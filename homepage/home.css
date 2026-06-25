@@ -1,0 +1,240 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    color: #000000;
+    font-family: "Poppins", sans-serif;
+    font-weight: 600;
+}
+
+body{
+    background-color: rgb(24, 24, 24);
+    padding: 10px 20px;
+}
+
+.main{
+    transition: all 0.45s ease;
+}
+
+.nav{
+    height: 10vh;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.nav .logo h1{
+    color: #fff;
+    transition: all 0.5s;
+}
+
+.nav .logo h1:hover{
+    color: rgb(0, 166, 255);
+}
+
+.nav .logo span{
+    color: rgb(0, 166, 255);
+    transition: all 0.5s;
+}
+
+.nav .logo span:hover{
+    color: #fff;
+}
+
+.nav .loginText{
+    display: flex;
+    align-items: center;
+}
+
+.loginText #signup , .loginText #login{
+    background-color: transparent;
+    border: none;
+    color: #fff;
+    font-size: 20px;
+    background-color: rgb(0, 166, 255);
+    padding: 5px 10px;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.5s;
+}
+
+.loginText #signup:hover , .loginText #login:hover{
+    background-color: rgb(0, 134, 206);
+}
+
+.loginText{
+    position: relative;
+}
+
+#login{
+    position: absolute;
+    top: 0;
+    right: 0;
+    z-index: 1;
+    transform: scale(0);
+}
+
+.login, .signup{
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+}
+
+.page{
+    height: 60dvh;
+    width: 55dvh;
+    padding: 30px 42px;
+    display: flex;
+    flex-direction: column;
+    justify-content: start;
+    align-items: center;
+    background-color: rgb(255, 255, 255);
+    border-radius: 20px;
+    box-shadow: 2px 2px 5px 3px #ffffff11;
+    position: relative;
+}
+
+.page .closebtn{
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    font-size: 24px;
+    font-weight: 400;
+}
+
+.page h1{
+    font-size: 36px;
+    letter-spacing: 1px;
+    pointer-events: none;
+}
+
+.page p{
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    margin-bottom: 20px;
+    color: #000000af;
+    pointer-events: none;
+}
+
+.inp-br-style{
+    margin-bottom: 10px;
+    width: 100%;
+    background-color: transparent;
+    border-radius: 5px;
+    font-size: 12px;
+    padding: 5px;
+    border: 1px solid #00000025;
+}
+
+.inp-br-style::placeholder{
+    font-size: 10px;
+}
+
+.page .forget{
+    color: rgb(0, 166, 255) !important;
+    font-size: 11px !important;
+    pointer-events: all !important;
+    cursor: pointer !important;
+}
+
+.or{
+    margin-top: -10px;
+    display: flex;
+    gap: 12px;
+    pointer-events: none;
+}
+
+.or p{
+    font-size: 10px;
+}
+
+.rw{
+    height: 2px;
+    width: 45px;
+    background-color: #cdcdcd82;
+    margin-top: 8px;
+}
+
+.page #gg-btn{
+    width: 100%;
+    background-color: transparent;
+    border-radius: 5px;
+    padding: 5px;
+    border: 1px solid #00000025;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    margin-bottom: 10px;
+    cursor: pointer;
+}
+
+#log-submit-btn , #sign-submit-btn{
+    margin-bottom: 12px;
+    width: 100%;
+    padding: 5px;
+    border: none;
+    border-radius: 20px;
+    color: #fff;
+    letter-spacing: 1px;
+    background-color: rgb(0, 166, 255);
+    cursor: pointer;
+}
+
+.login-footer{
+    margin-top: -10px;
+    display: flex;
+    gap: 20px;
+}
+
+.login-footer i{
+    cursor: pointer;
+}
+
+.signuplink{
+    font-size: 11px !important;
+}
+
+.signuplinkbtn, .loginlinkbtn{
+    pointer-events: all  !important;
+    color: rgb(0, 166, 255);
+    cursor: pointer;
+}
+
+.login, .signup{
+    transform: scale(0);
+    transition: all 0.4s ease;
+}
+
+.game-container{
+    width: 100%;
+    height: 85vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 40px;
+}
+
+.game-container .box{
+    height: 350px;
+    width: 350px;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.game-container .box img{
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+    transition: all 0.5s;
+}
+
+.game-container .box img:hover{
+    transform: scale(1.05);
+}

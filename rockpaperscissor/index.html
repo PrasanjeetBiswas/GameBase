@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>3D Entry Animation</title>
+  <script type="module" src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"></script>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #f0f0f0;
+    }
+
+    .container{
+      padding: 20px;
+    }
+
+    .container.blur{
+      filter: blur(7px);
+    }
+
+    .row{
+      display: flex !important;
+      align-items: center;
+      flex-direction: row;
+    }
+
+    .username{
+      display: flex;
+      justify-content: center;
+    }
+    #user{
+      margin-top: 160px;
+      padding: 10px 20px;
+      width: 150px;
+      text-align: center;
+      color: #fff;
+      border-radius: 30px;
+      background: linear-gradient(90deg , red, black);
+    }
+
+    #com{
+            padding: 10px 20px;
+            width: 150px;
+      text-align: center;
+      color: #fff;
+      border-radius: 30px;
+      background: linear-gradient(90deg , red, black);
+
+    }
+    .col-5{
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+    }
+    .userbox{
+      width: 300px;
+      height: 300px;
+      padding: 10px;
+      background: white;
+      border-radius: 20px;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+      margin-bottom: 40px;
+      overflow: hidden;
+      position: relative;
+      transition: overflow 1s ease;
+    }
+      .userbox {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .col-2 img{
+    margin-top: 80px;
+  }
+
+ .userbox img{
+    animation: floatUp 1s linear infinite;
+  }
+  @keyframes floatUp {
+    0% {
+      transform: translateY(0);
+    }
+    100% {
+      transform: translateY(-900px);
+    }
+  }
+
+    .computerbox{
+      width: 300px;
+      height: 300px;
+      padding: 10px;
+      background: white;
+      display: flex;
+      flex-direction: column;
+      border-radius: 20px;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+      overflow: hidden;
+    }
+
+    .computerbox img{
+       animation: floatUp 1s linear infinite;
+    }
+
+    .box {
+      width: 100px;
+      height: 100px;
+      padding: 10px;
+      background: white;
+      border-radius: 20px;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+      cursor: pointer;
+      overflow: hidden;
+      position: relative;
+      transition: overflow 1s ease;
+    }
+
+    .userInput{
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    model-viewer {
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    #vs{
+      width: 200px;
+      height: 200px;
+      margin-right: 70px;
+    }
+    .winner, .looser, .draw{
+      position: absolute;
+      z-index: 100;
+      text-align: center;
+      transition: all 0.5s ease;
+      transform: scale(0);
+    }
+
+    .winner h1{
+      font-size: 50px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      margin-bottom: -30px;
+    }
+
+    .looser h1 , .draw h1{
+      font-size: 50px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      margin-bottom: -100px;
+    }
+    .winner img, .looser img , .draw img{
+      height: 600px;
+      width: 600px;
+    }
+
+  </style>
+</head>
+<body>
+<div class="winner">
+  <h1>Winner</h1>
+  <img src="winner2.png" alt="">
+</div>
+<div class="looser">
+  <h1>Looser</h1>
+  <img src="looser1.png" alt="">
+</div>
+<div class="draw">
+  <h1>Draw</h1>
+  <img src="draw1.png" alt="">
+</div>
+<div class="container">
+  <div class="row">
+    <div class="col-5">
+        <div class="username">
+        <h1 id="user">You</h1>
+      </div>
+      <div class="userbox">
+        <img src="rock.png" alt="" class="rock">
+        <img src="paper.png" alt="" class="paper">
+        <img src="scissor.png" alt="" class="scissor">
+      </div>
+      <div class="userInput">
+          <div class="box" id="rock">
+    <model-viewer
+      id="viewer"
+      src="rock.glb"
+      alt="3D Model"
+      auto-rotate
+      camera-controls
+  camera-orbit="0deg 70deg 4.5m"
+      shadow-intensity="1"
+      exposure="1.2"
+      disable-zoom
+  style="transform: scale(1);"
+    ></model-viewer>
+  </div>
+    <div class="box" id="scissor">
+    <model-viewer
+      id="viewer"
+      src="scissor.glb"
+      alt="3D Model"
+      auto-rotate
+      camera-controls
+  camera-orbit="0deg 70deg 4.5m"
+      shadow-intensity="1"
+      exposure="1.2"
+      disable-zoom
+  style="transform: scale(1);"
+    ></model-viewer>
+  </div>
+    <div class="box" id="paper">
+    <model-viewer
+      id="viewer"
+      src="paper.glb"
+      alt="3D Model"
+      auto-rotate
+      camera-controls
+  camera-orbit="0deg 70deg 4.5m"
+      shadow-intensity="1"
+      exposure="1.2"
+      disable-zoom
+  style="transform: scale(1);"
+    ></model-viewer>
+  </div>
+      </div>
+      
+    </div>
+    <div class="col-2">
+      <img src="vs1.png" alt="" id="vs">
+    </div>
+    <div class="col-5">
+            <div class="com">
+        <h1 id="com">Computer</h1>
+      </div>
+      <div class="computerbox">
+                <img src="rock.png" alt="" class="rock">
+        <img src="paper.png" alt="" class="paper">
+        <img src="scissor.png" alt="" class="scissor">
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const container = document.querySelector(".container");
+  const winner = document.querySelector(".winner");
+  const draw = document.querySelector(".draw");
+  const looser = document.querySelector(".looser");
+  const userbox = document.querySelector(".userbox");
+  const computerBox = document.querySelector(".computerbox");
+
+  const rock = document.querySelector("#rock");
+  const paper = document.querySelector("#paper");
+  const scissor = document.querySelector("#scissor");
+
+  const box = document.querySelectorAll(".box");
+  const choices = ["rock", "paper", "scissor"];
+
+  function createChoiceImage(choice) {
+    const img = document.createElement("img");
+    img.src = `${choice}.png`;
+    img.className = choice;
+    img.style.animation = "none";
+    return img;
+  }
+
+  box.forEach((el) => {
+    el.addEventListener("click", () => {
+      const userChoice = el.id;
+      const comResult = Math.floor(Math.random() * 3);
+      const comChoice = choices[comResult];
+
+
+      userbox.innerHTML = "";
+      computerBox.innerHTML = "";
+
+
+      userbox.appendChild(createChoiceImage(userChoice));
+      computerBox.appendChild(createChoiceImage(comChoice));
+
+
+
+      let result = "";
+      if (userChoice === comChoice) {
+        result = "Draw";
+        draw.style.transform = "scale(1)";
+      } else if (
+        (userChoice === "rock" && comChoice === "scissor") ||
+        (userChoice === "paper" && comChoice === "rock") ||
+        (userChoice === "scissor" && comChoice === "paper")
+      ) {
+        result = "You Win!";
+        winner.style.transform = "scale(1)";
+      } else {
+        result = "You Lose!";
+        looser.style.transform = "scale(1)";
+      }
+
+      container.classList.add("blur");
+
+      console.log("User:", userChoice);
+      console.log("Computer:", comChoice);
+      console.log("Result:", result);
+
+
+      setTimeout(() => {
+        location.reload();
+      }, 2000);
+    });
+  });
+
+
+</script>
+
+  <script src="/homepage/home.js"></script>
+
+</body>
+</html>

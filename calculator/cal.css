@@ -1,0 +1,163 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap");
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  color: #000000;
+  font-family: "Poppins", sans-serif;
+  font-weight: 600;
+}
+
+body {
+  background-color: #121212;
+  display: flex;
+  justify-content: center;
+}
+
+.main {
+  height: 100vh;
+  width: 100vw;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.main h1 {
+  margin: -30px 0 20px 0;
+  font-size: 36px;
+  color: #00f5d4;
+  letter-spacing: 1px;
+  font-weight: 600;
+}
+
+.calculator {
+  height: 80vh;
+  width: 26vw;
+  background-color: #1e1e1e;
+  border-radius: 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  user-select: none;
+  padding: 40px 40px 10px 40px;
+  box-shadow: 0 4px 20px rgba(58, 134, 255, 0.8), 0 0 25px rgba(58, 134, 255, 0.5);
+}
+
+.calculator .display{
+  width: 100%;
+  height: 10vh;
+  margin-bottom: 30px;
+  display: flex;
+  align-items: center;
+  background-color: #0D0D0D;
+  border: 5px solid #3AFFF3;
+  box-shadow: 0 0 10px #3afff2b5, 0 0 15px #3afff24f;
+  border-radius: 30px;
+  overflow: hidden;
+}
+
+.calculator .display input {
+  height: 100%;
+  width: 100%;
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  background-color: transparent;
+  color: #00f5d4;
+    font-size: 28px;
+  font-weight: 600;
+  text-align: right;
+  border: none;
+}
+
+
+.calculator .display input::placeholder {
+  text-align: right;
+  font-size: 28px;
+  font-weight: 600;
+  color: #00f5d4;
+}
+
+.calculator .cal-body .row{
+    display: flex;
+    gap: 1.5rem;
+    margin-bottom: 20px;
+}
+
+
+.btn-style-3{
+    height: 60px;
+    width: 60px;
+    font-size: 18px;
+    border-radius: 50%;
+    border: none;
+    background-color: #FF006E;
+    color: #F5F5F5;
+    letter-spacing: 0.5px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+    transition: all 0.2s ease;
+}
+
+.btn-style-3:hover{
+        background-color: #FF338A;
+    transform: scale(0.95);
+    box-shadow: 0 0 10px rgba(255, 0, 110, 0.8),0 0 15px rgba(255, 0, 110, 0.5);
+}
+
+.btn-style{
+    height: 60px;
+    width: 60px;
+    font-size: 20px;
+    border-radius: 50%;
+    border: none;
+    background-color: #4361EE;
+    color: #F5F5F5;
+    letter-spacing: 0.5px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+    transition: all 0.2s ease;
+}
+
+.btn-style:hover{
+    background-color: #4F72FF;
+    transform: scale(0.95);
+    box-shadow: 0 0 10px rgba(67, 97, 238, 0.8),0 0 15px rgba(67, 97, 238, 0.5);
+}
+
+.btn-style-4{
+    height: 60px;
+    width: 60px;
+    border-radius: 50%;
+    border: none;
+    background-color: #7209B7;
+    color: #F5F5F5;
+    font-size: 20px;
+    letter-spacing: 0.5px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+    transition: all 0.2s ease;
+}
+
+.btn-style-4:hover{
+        background-color: #9D4EDD;
+    transform: scale(0.95);
+    box-shadow: 0 0 10px rgba(157, 78, 221, 0.8),0 0 15px rgba(157, 78, 221, 0.5);
+}
+
+.btn-style-2{
+    height: 60px;
+    width: 143px;
+    font-size: 24px;
+    border-radius: 10px;
+    border: none;
+    background-color: #FF8500;
+    color: #F5F5F5;
+    letter-spacing: 0.5px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+    transition: all 0.2s ease;
+}
+
+.btn-style-2:hover{
+    background-color: #FFA733;
+    transform: scale(0.95);
+    box-shadow: 0 0 10px rgba(255, 133, 0, 0.8),0 0 15px rgba(255, 133, 0, 0.5);
+}
